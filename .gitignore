@@ -1,5 +1,6 @@
 # Données (lourdes et regénérables par src/download.py)
-data/
+data/*
+!data/reference/
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
