@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import altair as alt
+import plotly.express as px
 
 @st.cache_data
 def charger_donnees():
@@ -42,3 +43,21 @@ par_annee = df_choix.groupby(df_choix["date_mutation"].dt.year)["prix_m2"].agg([
 
 st.line_chart(par_annee["median"])
 st.dataframe(par_annee)
+
+st.subheader("Carte des ventes")
+
+carte = px.scatter_map(
+    df_choix.dropna(subset=["latitude", "longitude"]),
+    lat="latitude",
+    lon="longitude",
+    color="prix_m2",
+    range_color=[1500, 5000],
+    color_continuous_scale="RdYlGn_r",
+    hover_name="nom_commune",
+    hover_data={"prix_m2": ":.0f", "surface_reelle_bati": True, "latitude": False, "longitude": False},
+    zoom=10,
+    height=600,
+    map_style="carto-positron",
+    center={"lat": 50.63, "lon": 3.06},
+)
+st.plotly_chart(carte, use_container_width=True)

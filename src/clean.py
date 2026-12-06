@@ -26,6 +26,9 @@ def main():
     df = df[df["prix_m2"].between(500,10000)]
 
     df["date_mutation"] = pd.to_datetime(df["date_mutation"])
+    df["latitude"] = pd.to_numeric(df["latitude"], errors = 'coerce')
+    df["longitude"] = pd.to_numeric(df["longitude"], errors = 'coerce')
+
 
     df.to_parquet(file/"ventes_apparts.parquet")
     
