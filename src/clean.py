@@ -25,6 +25,8 @@ def main():
     df = df[(df["valeur_fonciere"] >= 10000) & (df["surface_reelle_bati"] >= 9)]
     df = df[df["prix_m2"].between(500,10000)]
 
+    df["date_mutation"] = pd.to_datetime(df["date_mutation"])
+
     df.to_parquet(file/"ventes_apparts.parquet")
     
     print(len(df))
