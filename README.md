@@ -4,7 +4,9 @@
 
 Projet d'analyse de données de bout en bout : téléchargement des données publiques de ventes immobilières (DVF), filtrage, nettoyage, analyse en SQL et dashboard interactif.
 
-![Aperçu du dashboard](docs/dashboard.png)
+![Carte des ventes colorées par prix au m²](docs/carte.png)
+
+*Carte du dashboard : chaque point est une vente, du vert (abordable) au rouge (cher). Le centre de Lille ressort nettement plus cher que Roubaix, Tourcoing ou Armentières.*
 
 ---
 
@@ -21,6 +23,10 @@ Projet d'analyse de données de bout en bout : téléchargement des données pub
 | 2023 | 5 325 | 3 175 €/m² |
 | 2024 | 4 641 | 3 016 €/m² |
 | 2025 | 5 645 | 3 100 €/m² |
+
+![Classement des communes par prix médian au m²](docs/classement.png)
+
+*Classement du dashboard : prix médian au m² des communes ayant au moins 30 ventes entre 2022 et 2025.*
 
 ---
 
@@ -50,8 +56,9 @@ flowchart LR
 | Téléchargement | `src/download.py` | Récupère les fichiers DVF nationaux. Idempotent : un fichier déjà présent n'est pas retéléchargé. |
 | Filtrage | `src/filter_mel.py` | Ne garde que les communes de la MEL avec **DuckDB**, qui lit les fichiers compressés en flux sans tout charger en mémoire. Sortie en **Parquet**. |
 | Nettoyage | `src/clean.py` | Applique les règles de nettoyage et produit une ligne par vente d'appartement, avec les bons types et le prix au m². |
-| Exploration | `notebooks/01_exploration.ipynb` | Découverte des données et définition des règles de nettoyage. |
-| Analyse | `notebooks/02_analyse.ipynb` | Requêtes **SQL** : prix par commune, évolution par année. |
+| Premiers pas | `notebooks/01_exploration.ipynb` | Premier contact avec les données, construction de la table des communes de la MEL, premiers tests DuckDB. |
+| Exploration | `notebooks/02_exploration.ipynb` | Exploration des ventes de la MEL et définition des règles de nettoyage, des seuils et du test de sensibilité. |
+| Analyse | `notebooks/03_analyse.ipynb` | Requêtes **SQL** : prix par commune, évolution par année et par commune. |
 | Dashboard | `app/dashboard.py` | Application **Streamlit** : classement des communes, évolution par commune, carte des ventes. |
 
 **Outils** : Python, pandas, DuckDB (SQL), Parquet, Streamlit, Altair, Plotly.
@@ -117,10 +124,15 @@ immo-lille/
 │   ├── interim/        (non versionné)
 │   ├── processed/      (non versionné)
 │   └── reference/
+│       ├── communes_mel_brut.txt   (liste copiée depuis l'INSEE)
 │       └── communes_mel.csv
+├── docs/
+│   ├── carte.png
+│   └── classement.png
 ├── notebooks/
 │   ├── 01_exploration.ipynb
-│   └── 02_analyse.ipynb
+│   ├── 02_exploration.ipynb
+│   └── 03_analyse.ipynb
 ├── src/
 │   ├── download.py
 │   ├── filter_mel.py
